@@ -132,6 +132,11 @@ Worktree 路径写入 `meta.json`，同时注册到 `workspace.json.activeWorkIt
 
 从 `progress.md` 读取 Checkpoint，防止长会话遗忘关键约束。
 
+**上下文与重试止损（硬性，10-29 事故：两会话超限重试白烧 166M 输入 tok ≈ $700）：**
+- 输出 = 0 的请求失败 = 上下文超限被网关静默失败（桥接网关实测 73 万+ tok 即触发），**重试 2 次仍零输出必须停**，改走 `/compact` 或建议开新会话，禁止继续自动重试。
+- 上下文 >600K 后：文件先 Grep 定位再读片段、不整段贴日志。
+- Checkpoint 状态全在 `progress.md`，任务收尾即建议新会话续跑，恢复成本仅 3–5K。
+
 ### 4. CodeGraph 主动预警
 
 ```bash
