@@ -45,8 +45,7 @@ description: DevFlow 生成真机验收清单。基于当前工作项的需求�
 从以下来源提取信息：
 
 - `spec/requirement.md`：功能需求、验收标准（AC 编号）、用户故事
-- `spec/design.md`：涉及模块、接口依赖、数据模型
-- `spec/tech-design-doc.md`：接口清单（路径 + 字段）、功能流程说明
+- `spec/design.md`：涉及模块、接口依赖（第 7 章路径 + 字段）、数据模型，以及链路插入点 / 时序图 / 异常处理 / 验收清单
 
 ### 2. 判断是否涉及前端页面
 

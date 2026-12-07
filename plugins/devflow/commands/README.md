@@ -60,14 +60,14 @@ refactor → review → retrospect
 
 ---
 
-## 19 个命令说明
+## 20 个命令说明
 
 | 命令 | 触发语 | 核心能力 |
 |------|--------|---------|
 | `devflow init` | 初始化 DevFlow | 配置 CodeGraph + Meegle，建立工作区 |
 | `devflow start` | 开始新需求 | 创建工作项，初始化状态机，可同步 Meegle |
 | `devflow analyze` | 需求分析 | CodeGraph 代码核验 + 强约束模板 + Checkpoint |
-| `devflow design` | 技术设计 | CodeGraph 爆炸半径评估，HIGH/CRITICAL 阻断 |
+| `devflow design` | 技术设计 | CodeGraph 爆炸半径评估 + HIGH/CRITICAL 阻断；生成唯一 `spec/design.md`（内外合一）并执行 6 条方案设计 Checklist 自检 |
 | `devflow estimate` | 工作量估算 | 基于影响面科学估算，可更新 Meegle 排期 |
 | `devflow plan` | 任务拆解 | 原子任务 + Bug 经验召回 + Meegle 子任务同步 |
 | `devflow code` | 开始编码 | 主动预警 + 前置检查门禁 + L0 安全限制 |
@@ -83,6 +83,7 @@ refactor → review → retrospect
 | `devflow metrics` | 效能度量报告 | 统计交付周期、缺陷率、AI 贡献比、评审通过率等指标 |
 | `devflow change` | 需求变更 | 状态回退 + CodeGraph 重新评估 + Meegle 更新 |
 | `devflow knowledge` | 知识库 | 经验卡查询 / 添加 / 健康检查 |
+| `devflow quality-gate` | 跑质量门禁 / 验收本次改动 | ub-mode 三阶段量化验收；先按语言分档，Kotlin 走等价门禁（可选，不改状态机） |
 
 ---
 

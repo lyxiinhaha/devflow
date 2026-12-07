@@ -1,11 +1,13 @@
 ---
 name: devflow-design
-description: DevFlow 技术设计阶段。读取 spec/requirement.md（含 Figma/接口数据），通过 CodeGraph 计算爆炸半径，召回 Bug 经验转化为设计约束，边设计边追问技术决策，生成平台专项设计文档，冻结后进入编码。当用户说「技术设计」「开始设计」「devflow design」时触发。
+description: DevFlow 技术设计阶段。读取 spec/requirement.md（含 Figma/接口数据），通过 CodeGraph 计算爆炸半径，召回 Bug 经验转化为设计约束，边设计边追问技术决策，生成唯一的技术设计文档 spec/design.md（内部依据与对外评审合一），执行 6 条方案设计 Checklist 自检后冻结。当用户说「技术设计」「开始设计」「devflow design」时触发。
 ---
 
 # devflow design — 技术设计
 
-**用途：** 基于 `spec/requirement.md`（已含 Figma UI 规范和接口定义），通过 CodeGraph 计算爆炸半径，召回 Bug 经验转化为设计约束，边设计边追问技术决策，生成完整技术设计文档，确认后冻结。
+**用途：** 基于 `spec/requirement.md`（已含 Figma UI 规范和接口定义），通过 CodeGraph 计算爆炸半径，召回 Bug 经验转化为设计约束，边设计边追问技术决策，生成**唯一**技术设计文档 `spec/design.md`——同时作为内部设计依据与开发/测试/产品/后端的评审材料——经 6 条方案设计 Checklist 自检后确认冻结。
+
+> **单一文档原则**：本命令只产出一份设计文档。禁止再生成 `spec/tech-design-doc.md`，也禁止生成 `design_ios.md` / `design_android.md` / `design_kmp.md`（平台专项改为文档内子节）。旧的「一份对内 + 一份对外」会造成同源内容口径漂移，且 `designing` 状态守卫只允许写 `spec/design.md`。
 
 ---
 
@@ -31,12 +33,14 @@ description: DevFlow 技术设计阶段。读取 spec/requirement.md（含 Figma
 - ❌ 禁止使用「可能/或许/大概」等模糊表述，方案必须明确可执行
 - ✅ 涉及 L0 模块时，必须强制要求人工审批，AI 只提供方案建议
 
-**对外文档（tech-design-doc.md）附加禁令：**
+**唯一文档内容密度禁令（全文适用，不只对外）：**
 - ❌ 禁止用空洞描述替代具体实现（「封装了状态管理」「统一处理异常」等写法不可接受）
 - ❌ 禁止泛化章节套壳但内容为空（如「依赖的后端服务：无」这类占位节必须整节删除）
 - ❌ 禁止时序图只画主流程，必须覆盖失败分支和取消分支
 - ❌ 禁止待确认问题不写负责方和阻塞等级
 - ❌ 禁止多语言 Key 只写「已预留」，必须列出完整 Key 表
+- ❌ 禁止接口、类名、方法名、文件路径只写泛称；必须精确到可 Ctrl+F 定位，改动量写具体数字（「约 30 行」而非「少量修改」）
+- ❌ 禁止另建第二份设计文档（含 `tech-design-doc.md` 与平台专项独立文件）
 
 ---
 
@@ -80,7 +84,7 @@ mcp__figma-desktop__get_screenshot(nodeId)
 ```
 > ⚠️ 工具名为 `figma-desktop`，不是旧版 `get_figma_data(fileKey, nodeId)`
 
-**步骤 C：在 design.md 顶部建立完整节点索引表**
+**步骤 C：在 `spec/design.md` 第 0 章（全文最顶部）建立完整节点索引表**
 
 将所有节点（来自 analyze 阶段 + 本阶段新增）汇总到 `spec/design.md` **最顶部**（在所有其他内容之前）：
 
@@ -97,7 +101,7 @@ mcp__figma-desktop__get_screenshot(nodeId)
 
 > **备注格式**：`核心参考` / `状态-正常` / `状态-异常` / `结构参考` / `图标/颜色` / `边缘场景`
 
-确认无样式变更时跳过，在 design.md 中注明「本需求无 UI 改动，无 Figma 节点索引」。
+确认无样式变更时跳过，在 `spec/design.md` 第 1 章中注明「本需求无 UI 改动，无 Figma 节点索引」。
 
 - 接口：优先 YApi WebFetch，降级 Apifox MCP
 
@@ -210,36 +214,18 @@ CodeGraph 不可用（降级）时：`cgQueriesThisRun = 0`，不更新 stats。
 
 ---
 
-### 5. 平台专项设计
+### 5. 平台专项设计（写入同一文档）
 
-根据项目类型（`devflow.json` 中的 `project.type`）生成对应设计文档：
+根据项目类型（`devflow.json` 中的 `project.type`），在**唯一文档 `spec/design.md` 的第 5 章「模块设计」下**填写对应子节。**禁止生成 `design_ios.md` / `design_android.md` / `design_kmp.md` 等独立文件。**
 
-#### 单平台 / 通用
-生成 `spec/design.md`
+| 项目类型 | 必须覆盖的内容 |
+|---|---|
+| 单平台 / 通用 | 无需平台子节，正常写第 5 章 |
+| iOS 原生界面层 | ViewController 层级结构、UIKit / SwiftUI 组件选型、生命周期与状态管理、安全区域与键盘顶起处理、与 KMP 层的接口边界（若有） |
+| Android 原生界面层 | Fragment / Activity 结构、ViewModel / LiveData / StateFlow 选型、生命周期处理、与 KMP 层的接口边界（若有） |
+| KMP 共享层 | Presenter / UseCase / Repository 分层、平台无关接口定义、跨平台状态管理、与各原生层的 expect/actual 契约 |
 
-#### iOS 原生界面层
-生成 `spec/design_ios.md`，必须包含：
-- ViewController 层级结构
-- UIKit / SwiftUI 组件选型
-- 生命周期与状态管理
-- 安全区域、键盘顶起处理
-- 与 KMP 层的接口边界（若有）
-
-#### Android 原生界面层
-生成 `spec/design_android.md`，必须包含：
-- Fragment / Activity 结构
-- ViewModel / LiveData / StateFlow 选型
-- 生命周期处理
-- 与 KMP 层的接口边界（若有）
-
-#### KMP 共享层
-生成 `spec/design_kmp.md`，必须包含：
-- Presenter / UseCase / Repository 分层
-- 平台无关接口定义
-- 跨平台状态管理
-- 与各原生层的契约（expect/actual 边界）
-
-多平台项目可同时生成多个文件，`spec/design.md` 作为整体架构总览。
+多平台项目在第 5 章内并列多个子节（如 `5.1 Android` / `5.2 KMP`），架构总览仍由第 2 章统一承载，不另建文件。
 
 ---
 
@@ -316,153 +302,62 @@ WebFetch: https://{yapiHost}/api/interface/list?project_id={pid}&limit=100
 
 ---
 
-### 7. 生成技术设计文档
+### 7. 生成唯一技术设计文档 `spec/design.md`
 
-将以上分析结果整合写入设计文档，**必须包含以下章节**：
+**只生成一份。** 将内部设计依据与对外评审材料合并在 `spec/design.md` 中：爆炸半径、Bug 经验约束、回滚方案等内部信息保留在文档后半，功能范围、真实接口签名、时序图、文件清单、多语言 Key、埋点、异常处理、验收清单等评审信息同样保留。评审方读完必须能确切知道改了哪里、怎么改、调用关系、异常怎么处理、谁负责什么。
 
-```markdown
+**骨架来源**：`spec/design.md` 由 `devflow init` 阶段的 `design.tpl.md` 初始化，本步骤在其章节骨架上填充内容。下列章节名不得改名——`devflow.json` 的 `requiredSections` 校验「方案概述 / 涉及模块 / CodeGraph 爆炸半径评估 / 风险与约束 / 回滚方案」，`devflow review` 会读取「CodeGraph 爆炸半径评估」章，`devflow refactor` 会追加「重构基线」章。
+
+**填写规则**：标注「无则整节删除」的节，不涉及时整节删除，不留空节占位；禁止生成可直接编译运行的完整代码，只允许真实接口签名与关键逻辑伪代码；任何接口变更必须同步写入 `spec/api.md`。
+
+**文档模板（严格按此结构生成，章节编号保持一致）：**
+
+````markdown
 # 技术设计：{title}（初版）
 
-## 一、方案目标与设计原则
-- 核心问题：本方案解决什么
-- 范围边界：明确不解决/不在本次范围内的内容
-- 设计原则：解耦/可测试性/性能优先级等
+> **工作项 ID**：{id}  **状态**：{status}  **版本**：初版 / 最终版（已冻结）
+> **单一文档**：本文件同时作为内部设计依据与对外评审材料，不再生成 tech-design-doc.md 或平台专项独立文件。
 
-## 二、总体架构设计
-- 架构分层与各层职责
-- 模块依赖关系
-- 与现有架构的集成方式
+## 0. Figma 节点索引（有 UI 改动时必填，置于全文最顶部）
+| 功能 | 场景/组件 | node-id | 备注 |
+|------|----------|---------|------|
+（无 UI 改动时删除本节，并在第 1 章注明「本需求无 UI 改动」）
 
-## 三、核心模块设计
-对每个核心模块说明：
-- 模块职责（一句话）
-- 对外能力（暴露的接口/方法）
-- 内部实现要点（伪代码/流程描述，禁止完整代码）
-- 新增 vs 改造（改造时说明改造点）
+## 1. 背景、目标与方案概述
+- 核心问题：本方案解决什么，核心约束（合规/产品目标/技术债）
+- 需求链接：{PRD / Meegle}
+- 范围边界：本方案实现什么、**不实现什么（含原因）**
+- 设计原则：解耦 / 可测试性 / 性能优先级
 
-## 四、关键数据模型与数据流
-- 核心数据模型（字段+类型+说明）
-- 数据流转路径
-- 缓存策略（若涉及）
+## 2. 总体架构与链路插入点
+- 架构分层与各层职责、模块依赖关系、与现有架构的集成方式
+- 现有链路（改动前执行路径）+ 改造前后伪代码，标出插入位置：
+  ```
+  // 改造前
+  fun existingFlow() { step1(); step2(); step3() }
+  // 改造后
+  fun existingFlow() { step1(); newComponent.doWork(); step2(); step3() }
+  ```
+- 幂等策略与共享状态整体结论（对应第 17 章自检 4/5）
 
-## 五、接口变更（见 spec/api.md）
-- 新增接口列表
-- 变更接口列表
+## 2.5 工程映射（多模块时必填；Epic 工作项必填）
+| 产品功能 | 落地模块/页面 | 改动性质 | 复用已有 | 共享边界 |
+|---------|-------------|---------|---------|---------|
 
-## 六、CodeGraph 爆炸半径评估
-| 符号 | 直接调用方 | 间接调用方 | 风险等级 |
-|------|-----------|-----------|---------|
-
-最高风险等级：{LOW | MEDIUM | HIGH | CRITICAL}
-
-## 七、Bug 经验设计约束
-| 经验卡 | 问题域 | 本方案对应的强制约束 |
-|--------|--------|-------------------|
-
-## 八、风险与约束
-| 风险项 | 产生原因 | 缓解方案 |
-|--------|---------|---------|
-🔒 L0 模块标注（若有）
-
-## 九、回滚方案
-- 出现问题时如何回滚
-- 数据兼容性处理
-
-## 十、验证方案
-- 编译/构建验证命令
-- 人工验收步骤（来自需求验收标准）
-- 回归场景（来自 Bug 经验卡）
-
-## 十一、⚠️ 需要评审确认的问题（若有剩余）
-| 序号 | 类型 | 问题 | 可选方案 |
-|------|------|------|---------|
-```
-
----
-
-### 8. 评审确认与文档冻结
-
-1. 整个设计过程中已通过「边设计边追问」解决大部分决策，此步只确认剩余问题
-2. 若仍有未确认项，单独列出等待用户确认，**禁止自行假设**
-3. 用户全部确认后，内部设计文档标记「（最终版）」，**进入冻结状态**
-
-**冻结规则：** 编码阶段不得修改设计文档。发现设计问题 → 停止编码 → `devflow change`。
-
----
-
-### 9. 生成对外技术方案文档
-
-内部设计文档冻结后，基于同一份内容，生成一份面向**开发/测试/产品/后端**对齐的对外技术方案文档，保存为 `spec/tech-design-doc.md`。
-
-**定位：** 这是可以直接走查的工程文档，不是模板套壳。评审方读完需要能确切知道：改了哪里、怎么改的、调用关系是什么、异常怎么处理、谁负责什么。不写 CodeGraph 爆炸半径、Bug 经验约束、回滚方案等内部信息。
-
-**内容密度要求（贯穿全文）：**
-- 接口签名写真实 Kotlin/Java 代码，不写「封装了 XxxUtil 调用」这种描述
-- 伪代码写关键逻辑（条件判断、空值处理、回调结构），不写「实现授权逻辑」
-- 类名/方法名/文件路径全部精确，评审方能直接 Ctrl+F 在代码里找到
-- 数字要具体：「约 5 行变动」而非「少量修改」；「现有 12 个调用方」而非「广泛使用」
-
-**文档模板（严格按此结构生成）：**
-
-```markdown
-# {需求名称} 技术方案
-
-## 1. 背景与目标
-
-一句话说清为什么做，以及核心约束是什么（如合规要求、产品目标、技术债）。
-
-**需求链接：** {PRD 链接 / Meegle 工作项链接}
-
----
-
-## 2. 功能范围
-
-### 2.1 本方案实现的功能
-- {功能1}
-- {功能2}
-
-### 2.2 本方案不实现的功能（与「做什么」同等重要，防止评审扯皮）
-- {功能X}：{原因，如「本期不涉及」「由后端控制」}
-- {功能Y}：{澄清，容易误解的能力}
-
-### 2.3 涉及模块
-
+## 3. 涉及模块与文件改动清单
+**涉及模块：**
 | 端 | 模块路径 | 改动性质（新增/改造/只读） |
 |----|---------|--------------------------|
-| 客户端 | {com.xxx.module} | {新增/改造} |
-| KMP | {biz-xxx/src/...} | {无则整行删除} |
+|    |         |                          |
 
----
-
-## 3. 整体链路与插入点
-
-**现有链路：**
-{用一段文字或伪代码描述改动前的执行路径，说清本次改动插入在哪个位置}
-
-**改造后伪代码（说清动了哪里）：**
-```
-// 改造前关键路径
-fun existingFlow() {
-    step1()
-    step2()  // ← 本次在此处插入
-    step3()
-}
-
-// 改造后
-fun existingFlow() {
-    step1()
-    newComponent.doWork()  // 新增
-    step2()
-    step3()
-}
-```
-
----
+**文件改动清单：**
+| 文件路径 | 改动性质 | 改动量估算 | 说明 |
+|---------|---------|-----------|------|
+|         |         |           |      |
+（改动量写具体数字；路径须能 Ctrl+F 定位；无内容的行整行删除）
 
 ## 4. 调用时序图
-
-> 使用 Mermaid，必须覆盖：主流程（成功）、失败分支、取消分支。参与方用真实类名，启用 autonumber。
-
+> Mermaid sequenceDiagram，启用 autonumber，参与方用真实类名，必须覆盖主流程（成功）、失败分支、取消分支。
 ```mermaid
 sequenceDiagram
     autonumber
@@ -470,11 +365,9 @@ sequenceDiagram
     participant VM as XxxViewModel
     participant Repo as XxxRepository
     participant API as XxxApi
-
     UI->>VM: onButtonClick()
     VM->>Repo: fetchData(params)
     Repo->>API: GET /xxx/path
-
     alt 成功
         API-->>Repo: XxxResponse
         Repo-->>VM: Result.Success(data)
@@ -482,7 +375,7 @@ sequenceDiagram
     else 网络失败
         API-->>Repo: IOException
         Repo-->>VM: Result.Failure(NetworkError)
-        VM-->>UI: uiState.update(Error) // Toast 提示
+        VM-->>UI: uiState.update(Error)
     else 取消
         UI->>VM: onCancel()
         VM->>Repo: cancel()
@@ -490,27 +383,9 @@ sequenceDiagram
     end
 ```
 
----
-
-## 5. 新增/改动文件清单
-
-| 文件路径 | 改动性质 | 改动量估算 | 说明 |
-|---------|---------|-----------|------|
-| `com/xxx/XxxViewModel.kt` | 改造 | 约 30 行 | 新增状态字段和事件处理 |
-| `com/xxx/XxxRepository.kt` | 改造 | 约 15 行 | 新增接口调用分支 |
-| `com/xxx/NewComponent.kt` | 新增 | 约 80 行 | 封装 {职责} |
-| `res/layout/fragment_xxx.xml` | 改造 | 约 20 行 | 新增 {控件名} |
-
----
-
-## 6. 模块设计
-
-> 每个新增类给出真实接口签名（不是描述），关键方法给出伪代码实现要点。
-
-### 6.1 {新增/改造的类名}
-
+## 5. 模块设计
+> 每个新增/改造类给出真实接口签名（不是描述），关键方法给出伪代码实现要点；写明模块职责、对外能力、新增 vs 改造（改造点）。
 ```kotlin
-// 真实接口签名
 class XxxManager(
     private val repo: XxxRepository,
     private val scope: CoroutineScope
@@ -519,133 +394,133 @@ class XxxManager(
     fun cancel()
     fun release()
 }
-
-data class XxxConfig(
-    val userId: String,
-    val mode: XxxMode  // enum: NORMAL, RETRY
-)
+data class XxxConfig(val userId: String, val mode: XxxMode) // enum: NORMAL, RETRY
 ```
-
 **`start()` 关键逻辑：**
 ```
-fun start(config):
-    if config.userId is empty → emit Error(INVALID_PARAM)
-    launch coroutine:
-        emit Loading
-        result = repo.fetch(config)
-        if result is Success → emit Success(result.data)
-        if result is Failure(NetworkError) → emit Error(NETWORK), retry 最多 1 次
-        if result is Failure(other) → emit Error(UNKNOWN)
+if config.userId empty → emit Error(INVALID_PARAM)
+launch: emit Loading → repo.fetch(config)
+  Success → emit Success(data)
+  Failure(NetworkError) → emit Error(NETWORK), retry 最多 1 次
+  Failure(other) → emit Error(UNKNOWN)
+```
+> 平台专项按项目类型写成本章子节（5.1 Android / 5.2 KMP …），覆盖 Step 5 表格中对应类型的全部条目，不另建文件。
+
+## 6. 数据模型与数据流
+- 核心数据模型：字段 + 类型 + 可空性 + 单位/时区/精度语义
+- 完整链路，标出内存 / 网络 / 缓存 / 跨进程边界；缓存策略（若涉及）
+```
+用户点击 → XxxFragment.onButtonClick() → XxxViewModel.handleEvent(Click)
+  → XxxRepository.fetchXxx(params)   ← 网络边界
+  → XxxApi.getXxx()                  ← HTTP GET /xxx/path
+  ← XxxResponse（内存，不持久化）→ XxxUiState.Content → StateFlow 渲染
 ```
 
-### 6.2 {下一个类}
-
-...
-
----
-
-## 7. 数据流
-
-从触发到结束的完整链路，说清内存/网络/缓存的边界：
-
-```
-用户点击 → XxxFragment.onButtonClick()
-  → XxxViewModel.handleEvent(Click)
-  → XxxRepository.fetchXxx(params)          ← 网络边界
-      → XxxApi.getXxx()                     ← HTTP GET /xxx/path
-      ← XxxResponse (内存，不持久化)
-  → 映射为 XxxUiState.Content
-  → StateFlow 通知 Fragment 渲染             ← 内存边界，不跨进程
-```
-
----
-
-## 8. 接口依赖
-
+## 7. 接口设计与依赖（变更须同步 spec/api.md）
 | 接口 | 路径 | 触发时机 | 变更说明 | 后端配合项 | 灰度前阻塞 |
 |------|------|---------|---------|-----------|-----------|
-| 获取 Xxx | GET /api/xxx | 页面初始化 | 新增 `mode` 字段（枚举：A/B） | 需后端新增字段支持 | 是 |
-| 提交 Xxx | POST /api/xxx/submit | 用户确认操作 | 无变更 | 无 | 否 |
 
----
-
-## 9. 多语言文案 Key 表
-
-> 命名规范：`{模块名}_{功能}_{描述}`，如 `order_cancel_confirm_title`
-
+## 8. 多语言文案 Key 表（无则整节删除，有则列全，不得写「已预留」）
 | Key | 中文 | English | 繁體中文 | 备注 |
 |-----|------|---------|---------|------|
-| `xxx_dialog_title` | 确认操作 | Confirm | 確認操作 | |
-| `xxx_error_network` | 网络异常，请重试 | Network error, please retry | 網絡異常，請重試 | |
-| `xxx_button_confirm` | 确认 | Confirm | 確認 | ⏳ 繁体待补充 |
 
----
-
-## 10. 埋点方案
-
+## 9. 埋点方案（无则整节删除，有则含完整属性与枚举值）
 | event_id | 触发时机 | 属性名 | 类型 | 枚举值/说明 |
 |---------|---------|--------|------|------------|
-| `xxx_page_view` | 页面曝光 | `page_source` | String | `home` / `detail` / `search` |
-| `xxx_button_click` | 点击确认按钮 | `button_type` | String | `confirm` / `cancel` |
-| `xxx_result` | 操作完成 | `result` | String | `success` / `fail` |
-| | | `fail_reason` | String | `network` / `param_invalid` / `unknown` |
 
----
-
-## 11. 异常处理
-
+## 10. 异常处理
 | 场景 | 触发条件 | 处理方式（具体到 UI 行为） |
 |------|---------|--------------------------|
 | 网络异常 | IOException / 超时 | Toast「网络异常，请重试」，弹窗保留不关闭 |
 | 服务端 5xx | HTTP 500-599 | Toast「服务繁忙，请稍后重试」 |
 | 参数校验失败 | userId 为空 | 直接返回，不发起请求，记录日志 |
-| 空数据 | 接口返回空列表 | 展示空态视图（{具体空态文案 Key}） |
+| 空数据 | 接口返回空列表 | 展示空态视图（写明空态文案 Key） |
 | 取消操作 | 用户主动取消 | 弹窗关闭，不触发埋点，ViewModel 重置为 Idle |
 
----
-
-## 12. 测试验收清单
-
-| AC编号 | 操作步骤 | 预期结果 |
+## 11. 验证方案与测试验收清单
+- 编译 / 构建验证命令
+- 人工验收步骤（来自需求验收标准）
+- 回归场景（来自 Bug 经验卡）
+| AC 编号 | 操作步骤 | 预期结果 |
 |--------|---------|---------|
-| AC-01 | 正常网络下进入页面 | {N} 秒内加载完成，展示 {具体内容} |
-| AC-02 | 关闭网络后点击确认 | Toast 提示「网络异常，请重试」，弹窗不关闭 |
-| AC-03 | 接口返回空列表 | 展示空态视图，文案为「{具体文案}」 |
-| AC-04 | 用户点击取消 | 弹窗关闭，页面状态还原，无 Toast |
-| AC-05 | {其他验收场景} | {预期结果} |
 
----
+## 12. CodeGraph 爆炸半径评估
+| 符号 | 直接调用方 | 间接调用方 | 风险等级 |
+|------|-----------|-----------|---------|
+**最高风险等级**：{LOW | MEDIUM | HIGH | CRITICAL}
 
-## 13. 待确认问题
+## 13. Bug 经验设计约束
+| 经验卡 | 问题域 | 本方案对应的强制约束 |
+|--------|--------|-------------------|
+（未召回经验卡时注明「未召回 Bug 经验」）
 
+## 14. 风险与约束
+| 风险项 | 产生原因 | 缓解方案 |
+|--------|---------|---------|
+🔒 L0 模块标注（若有）
+
+## 15. 回滚方案
+- 出现问题时如何回滚
+- 数据兼容性处理
+
+## 16. 待确认问题（无则整节删除；有则负责方与阻塞等级缺一不可）
 | 负责方 | 问题描述 | 灰度前阻塞 |
 |--------|---------|-----------|
-| 后端 | `mode` 字段枚举值是否支持 `RETRY` 模式，当前文档未说明 | 是 |
-| 产品 | 取消操作是否需要二次确认弹窗 | 否 |
-| 测试 | AC-03 空态场景的具体文案是否已有设计稿 | 否 |
-```
+（Checklist 顺延的 ✗ 项也登记在此）
 
-**填写规则：**
-- 所有「若涉及」的节，不涉及时整节删除，不留空节占位
-- 第 9 章多语言 Key 表：无多语言需求时整节删除；有则必须列全，不得只写「已预留」
-- 第 10 章埋点：无埋点需求时整节删除；有则必须给出完整表格含属性和枚举值
-- 第 13 章待确认问题：无待确认项时整节删除；有则必须填写负责方和阻塞等级，两列缺一不可
+## 17. 方案设计 Checklist 自检
+> 规则真源：`plugins/devflow/references/design-checklist.md`。三态：✓ 通过 / ✗ 未通过 / N/A 不适用（须写理由）。
+| # | 检查项 | 判定 | 证据（章节 + 具体结论） |
+|---|--------|------|----------------------|
+| 1 | 数据形状先于逻辑 | | |
+| 2 | 非法状态不可表达 | | |
+| 3 | 入口校验 + 内部信任 + 纯函数 | | |
+| 4 | 幂等 | | |
+| 5 | 共享状态先分离 | | |
+| 6 | 第一性原理重设计 | | |
+**自检结论**：{6 条全 ✓/N/A，可进入冻结 | 存在 ✗，暂不冻结，待整改项见第 16 章}
+````
 
 ---
 
-### 11. Context Checkpoint
+### 8. 方案设计 Checklist 自检
+
+读取规则真源 `plugins/devflow/references/design-checklist.md`，对第 17 章逐条判定，**在冻结前完成**：
+
+1. 六条检查项：数据形状先于逻辑 / 非法状态不可表达 / 入口校验 + 内部信任 + 纯函数 / 幂等 / 共享状态先分离 / 第一性原理重设计。
+2. 三态判定 `✓` / `✗` / `N/A`；`N/A` 必须写理由，每条证据须指向本文档具体章节与具体结论，禁止「已考虑」「符合规范」这类空表述。
+3. 存在 `✗` 时**不得进入 Step 9 冻结**：二选一处理——就地修正设计并改判，或登记到第 16 章「待确认问题」并填齐负责方与灰度前阻塞等级。
+4. **禁止顺延**：不得用「编码阶段再处理」代替整改。设计前提错误在编码阶段无法由数值门禁发现。
+5. 自检表写入第 17 章并随文档一起冻结；输出摘要 `✓/N/A n 条，✗ n 条`。
+
+> 边界：本步骤只做无代码 diff 时的**前提层**判定。失败测试先行、CRAP / 结构重复 / 变异测试、同源返修硬停属于 `code` / `fix` / `review` 阶段的验证层与止损层，由 `devflow quality-gate` 触发，不在此提前执行。
+
+---
+
+### 9. 评审确认与文档冻结
+
+1. 整个设计过程中已通过「边设计边追问」解决大部分决策，此步只确认剩余问题
+2. 若仍有未确认项，单独列出等待用户确认，**禁止自行假设**
+3. 确认第 17 章 Checklist 无未闭环 `✗` 项
+4. 用户全部确认后，唯一设计文档标记「（最终版）」，**进入冻结状态**
+
+**冻结规则：** 编码阶段不得修改设计文档。发现设计问题 → 停止编码 → `devflow change`。
+
+---
+
+### 10. Context Checkpoint
 
 写入 `progress.md`：
 - 核心架构决策摘要
 - 爆炸半径最高风险等级
 - 命中的 Bug 经验约束列表
-- 平台专项设计文件路径
+- 平台专项设计子节（若有）与第 17 章 Checklist 自检结论
 
 更新 `meta.json`：`status → designing`，`stages.designed = true`，`codegraphMaxRisk = {最高等级}`。
 
 ---
 
-### 12. 可选：Meegle 同步
+### 11. 可选：Meegle 同步
 
 若 `meta.json.linkedMeegleId` 存在，将设计摘要以评论同步到 Meegle 工作项：
 ```bash
@@ -659,8 +534,9 @@ meegle comment add --work-item-id <id> \
 
 ```
 ✅ 技术设计完成，文档已落盘（已冻结）。
-  内部设计文档：{spec/design.md | 含平台专项 design_ios/android/kmp.md}
-  对外技术方案：spec/tech-design-doc.md
+  设计文档（唯一）：spec/design.md
+  平台专项：{第 5 章子节覆盖 | 无}
+  方案设计 Checklist：{✓/N/A 6 条，可冻结 | ✗ n 条，已登记第 16 章待确认问题}
   最高风险等级：{LOW | MEDIUM | HIGH | CRITICAL}
   涉及符号：{n} 个
   L0 模块：{有，需人工审批 | 无}
@@ -701,8 +577,9 @@ meegle comment add --work-item-id <id> \
 [READ]       context/sanitized.md
 [DECISION]   {技术方案选择，如：选方案 A，原因：现有架构已有 Redis，方案 B 引入新依赖} — 原因：{简述}
 [DECISION]   {爆炸半径评估，如：影响 N 个调用方，风险等级 MEDIUM}
-[WRITE]      spec/design.md ({新建|修改})
+[WRITE]      spec/design.md ({新建|修改})（唯一设计文档）
 [WRITE]      spec/api.md ({新建|修改})（若有接口设计）
+[CHECK]      方案设计 Checklist：✓ {n} / ✗ {n} / N/A {n}（真源 design-checklist.md）
 [TRANSITION] analyzing → designing ({触发本次跃迁的子命令名}, 依据 STATE_MACHINE 前驱合法)
 [COMPLETE]   devflow design — {ISO时间戳}
 ```
