@@ -1,6 +1,6 @@
 ---
 name: devflow-onboard
-description: DevFlow 模块导览。CodeGraph 架构导览 + 历史 Bug 热点，快速理解陌生模块。用户说「了解模块」「devflow onboard」时触发。
+description: DevFlow 代码库入职导览。利用 CodeGraph 为新成员生成模块架构报告，关联 Meegle 近期工作项。当用户说「了解某某模块」「代码库入职」「devflow onboard」或新成员需要快速上手某个模块时触发。
 ---
 
 # devflow onboard

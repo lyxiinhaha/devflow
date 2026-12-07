@@ -1,6 +1,6 @@
 ---
 name: devflow-change
-description: DevFlow 需求变更。评估变更影响，回退受影响任务验证状态，写入回归义务。用户说「需求变更」「devflow change」时触发。
+description: DevFlow 需求变更处理。状态机强制回退，重新执行 CodeGraph 爆炸半径评估，可选更新 Meegle 工作项。当用户说「需求变更」「修改需求」「devflow change」或开发中途收到新的需求调整时触发。
 ---
 
 # devflow change

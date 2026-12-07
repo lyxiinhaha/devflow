@@ -1,6 +1,6 @@
 ---
 name: devflow-fix
-description: DevFlow Bug 修复。四阶段 CodeGraph 根因分析：入口定位→调用链追踪→爆炸半径→原子修复，人工验证门禁，强制 retrospect。用户说「修复 bug」「devflow fix」时触发。
+description: DevFlow Bug 修复专用流程。支持 Meegle issue 链接/ID/视图批量处理，三阶段 CodeGraph 分析，90 分评分门禁，最小修复原则，人工验证门禁，强制复盘。当用户说「修复 bug」「fix」「devflow fix」，或提供 project.feishu.cn 链接时触发。
 ---
 
 # devflow fix

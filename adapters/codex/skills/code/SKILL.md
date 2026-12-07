@@ -1,6 +1,6 @@
 ---
 name: devflow-code
-description: DevFlow 执行编码。按 tasks.md 逐项实现，UI 任务前重读 Figma 节点，改动前必读原逻辑，完成后编译验证。用户说「开始编码」「devflow code」时触发。
+description: DevFlow 编码执行阶段。默认在独立 worktree 中编码（隔离改动，review 后直接提 MR），传入 noworktree 参数跳过。包含 CodeGraph 主动预警、前置检查门禁、L0 安全限制。当用户说「开始编码」「执行编码」「devflow code」或需要按任务清单实现代码时触发。
 ---
 
 # devflow code

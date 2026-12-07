@@ -1,6 +1,6 @@
 ---
 name: devflow-knowledge
-description: DevFlow 知识库管理。查询/添加/去重/蒸馏/清理经验卡，输出知识库健康报告。用户说「知识库」「devflow knowledge」时触发。
+description: DevFlow 团队知识库管理。支持 Bug 经验卡查询、添加和健康检查。当用户说「查询知识库」「沉淀经验」「知识库」「devflow knowledge」或想查找历史 bug 经验时触发。
 ---
 
 # devflow knowledge

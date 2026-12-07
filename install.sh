@@ -204,6 +204,7 @@ plugins/devflow/commands/list.md
 plugins/devflow/commands/metrics.md
 plugins/devflow/commands/onboard.md
 plugins/devflow/commands/plan.md
+plugins/devflow/commands/quality-gate.md
 plugins/devflow/commands/quick.md
 plugins/devflow/commands/refactor.md
 plugins/devflow/commands/retrospect.md
@@ -608,7 +609,7 @@ PYEOF
     step "DevFlow 配置 → AGENTS.md"
     # 安装 Codex Skills（$devflow-xxx 联想）
     CODEX_SKILLS_DIR="${HOME}/.codex/skills"
-    DEVFLOW_SKILLS=( init start quick analyze design estimate plan code checklist review retrospect fix refactor onboard continue switch list change knowledge sync )
+    DEVFLOW_SKILLS=( init start quick analyze design estimate plan code checklist review retrospect fix refactor onboard continue switch list change knowledge sync audit dashboard doctor metrics quality-gate tour )
     mkdir -p "$CODEX_SKILLS_DIR"
     for CMD in "${DEVFLOW_SKILLS[@]}"; do
       mkdir -p "$CODEX_SKILLS_DIR/devflow-${CMD}"
@@ -620,7 +621,7 @@ PYEOF
                       "$CODEX_SKILLS_DIR/devflow-${CMD}/SKILL.md"
       fi
     done
-    step "Codex Skills → ~/.codex/skills/devflow-{cmd}/ （20 个）"
+    step "Codex Skills → ~/.codex/skills/devflow-{cmd}/ （${#DEVFLOW_SKILLS[@]} 个）"
     ;;
   opencode)
     append_adapter_file "adapters/opencode/OPENCODE.md" "${TARGET_DIR}/OPENCODE.md"
@@ -771,7 +772,7 @@ elif [[ "$PLATFORM" == "codex" ]]; then
   echo -e "     ${BOLD}\$devflow-start <需求描述>${NC}  开始新需求"
   echo -e "     ${BOLD}\$devflow-fix <问题描述>${NC}  修复 Bug"
   echo ""
-  echo -e "  Skills 已安装到 ${BOLD}~/.codex/skills/devflow-{cmd}/${NC}（20 个命令）。"
+  echo -e "  Skills 已安装到 ${BOLD}~/.codex/skills/devflow-{cmd}/${NC}（${#DEVFLOW_SKILLS[@]} 个命令）。"
   echo -e "  也可以继续用自然语言：「devflow start 用户头像上传」。"
 else
   echo -e "  ${CYAN}1.${NC} 用 ${PLATFORM^} 打开项目，输入："

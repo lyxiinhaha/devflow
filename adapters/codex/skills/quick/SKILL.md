@@ -1,6 +1,6 @@
 ---
 name: devflow-quick
-description: DevFlow 快速需求。适合小改动（文案/样式/单接口），AI 自动判断路径：≤2文件直接编码，影响大自动转完整流程。用户说「快速需求」「devflow quick」时触发。
+description: DevFlow 快速需求。把需求描述直接作为输入，根据复杂度自动判断路径：极简改动（1-2个文件）直接编码，小需求跳过 design/plan 直接编码，复杂需求走完整流程。当用户说「devflow quick」「快速需求」「快速开始」或直接跟着需求描述时触发。
 ---
 
 # devflow quick

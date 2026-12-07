@@ -1,6 +1,6 @@
 ---
 name: devflow-review
-description: DevFlow 代码审查。专项 Skill 或通用四维度审查，CRITICAL 阻断合并，APPROVED 后触发完成门禁。用户说「代码审查」「devflow review」时触发。
+description: DevFlow 代码审查阶段。优先委托项目配置的专项 review skill（由 devflow init 配置，写入 workspace.json.reviewSkills），找不到时使用通用四维度审查。两条路径均在末尾执行 2C 通用后置精简度审查（Ponytail Lean Pass），可通过 workspace.json ponytailLean:false 或 skill.meta.md disables:[ponytail-lean] 关闭。验证 CodeGraph 影响面一致性，可更新 Meegle 工作项状态。当用户说「代码审查」「review」「devflow review」或编码完成后需要审查代码质量时触发。
 ---
 
 # devflow review

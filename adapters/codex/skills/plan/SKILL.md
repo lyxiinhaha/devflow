@@ -1,6 +1,6 @@
 ---
 name: devflow-plan
-description: DevFlow 任务拆解。将技术设计拆解为原子任务，经验卡自动注入为编码约束，生成 tasks.md。用户说「任务拆解」「devflow plan」时触发。
+description: DevFlow 任务拆解阶段。将技术设计拆解为原子任务，标注高风险操作，召回 Bug 经验，可同步到 Meegle 子任务。当用户说「任务拆解」「拆解任务」「devflow plan」或需要把设计方案转化为执行清单时触发。
 ---
 
 # devflow plan

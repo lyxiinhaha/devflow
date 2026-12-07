@@ -1,6 +1,6 @@
 ---
 name: devflow-continue
-description: DevFlow 恢复进度。新会话后读取 Checkpoint，恢复上次工作项状态，优先展示未解决的开放问题。用户说「恢复进度」「devflow continue」时触发。
+description: DevFlow 进度恢复。新会话或 /clear 后读取 Context Checkpoint 快速恢复上下文，支持多工作项并行，展示所有活跃 worktree 状态。当用户说「恢复进度」「继续开发」「devflow continue」或打开新会话需要接续上次工作时触发。
 ---
 
 # devflow continue

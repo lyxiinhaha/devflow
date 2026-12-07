@@ -27,6 +27,12 @@ devflow list        → .devflow/commands/list.md
 devflow change      → .devflow/commands/change.md
 devflow knowledge   → .devflow/commands/knowledge.md
 devflow sync        → .devflow/commands/sync.md
+devflow audit       → .devflow/commands/audit.md
+devflow dashboard   → .devflow/commands/dashboard.md
+devflow doctor      → .devflow/commands/doctor.md
+devflow metrics     → .devflow/commands/metrics.md
+devflow quality-gate → .devflow/commands/quality-gate.md
+devflow tour        → .devflow/commands/tour.md
 ```
 
 ### 工具使用

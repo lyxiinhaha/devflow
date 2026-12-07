@@ -1,6 +1,6 @@
 ---
 name: devflow-start
-description: DevFlow 创建新工作项。开始一个新需求或 Epic，自动进入 Intake Mode 收录需求材料。用户说「开始新需求」「devflow start」时触发。
+description: DevFlow 创建新工作项。支持 Feature / Bug / Tech 类型，初始化状态机，默认建立隔离 worktree，可选同步到 Meegle。当用户说「开始新需求」「创建工作项」「新建需求」「devflow start」或描述了一个新的功能/任务需要开始时触发。
 ---
 
 # devflow start

@@ -1,6 +1,6 @@
 ---
 name: devflow-sync
-description: DevFlow 同步团队 AI 文件。将团队公共 skills/agents 同步到当前项目。用户说「同步 skill」「devflow sync」时触发。
+description: DevFlow 团队 AI 文件同步。将 devflow 插件包中的团队公共 skills/agents 同步到当前项目，创建软链接，维护 .gitignore。当用户说「同步 AI 文件」「devflow sync」「安装团队 skill」「更新 skill」时触发。
 ---
 
 # devflow sync

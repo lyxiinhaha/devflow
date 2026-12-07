@@ -1,6 +1,6 @@
 ---
 name: devflow-design
-description: DevFlow 技术设计。CodeGraph 爆炸半径评估，Figma 节点索引建立，生成技术方案和接口签名。用户说「技术设计」「devflow design」时触发。
+description: DevFlow 技术设计阶段。读取 spec/requirement.md（含 Figma/接口数据），通过 CodeGraph 计算爆炸半径，召回 Bug 经验转化为设计约束，边设计边追问技术决策，生成唯一的技术设计文档 spec/design.md（内部依据与对外评审合一），执行 6 条方案设计 Checklist 自检后冻结。当用户说「技术设计」「开始设计」「devflow design」时触发。
 ---
 
 # devflow design

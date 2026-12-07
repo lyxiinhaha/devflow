@@ -1,6 +1,6 @@
 ---
 name: devflow-refactor
-description: DevFlow 代码重构。测试基线验证，重构后一致性断言。用户说「重构」「devflow refactor」时触发。
+description: DevFlow 代码重构专用流程。利用 CodeGraph 精确计算影响面，强制基线一致性验证，完成后触发复盘。当用户说「重构」「代码重构」「devflow refactor」或需要提取函数、移动模块、重命名接口等高风险改动时触发。
 ---
 
 # devflow refactor

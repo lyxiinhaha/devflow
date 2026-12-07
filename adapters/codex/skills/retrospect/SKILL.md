@@ -1,6 +1,6 @@
 ---
 name: devflow-retrospect
-description: DevFlow 复盘入库。提炼经验卡入库，关闭工作项，完成 SDLC 闭环。用户说「复盘」「devflow retrospect」时触发。
+description: DevFlow 强制复盘节点。自动生成经验卡草稿，引导入库，知识库动态生长。当用户说「复盘」「经验沉淀」「devflow retrospect」，或由 devflow-fix / review / refactor 完成后自动触发。
 ---
 
 # devflow retrospect

@@ -1,6 +1,6 @@
 ---
 name: devflow-estimate
-description: DevFlow 工作量估算。三点置信区间估算，可同步 Meegle 排期。用户说「估算」「devflow estimate」时触发。
+description: DevFlow 工作量估算。结合 CodeGraph 影响面数据科学估算工时，可更新 Meegle 排期。当用户说「工作量估算」「估算工时」「这个要做多久」「devflow estimate」时触发。
 ---
 
 # devflow estimate

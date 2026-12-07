@@ -1,6 +1,6 @@
 ---
 name: devflow-switch
-description: DevFlow 切换工作项。多需求并行时切换焦点工作项。用户说「切换工作项」「devflow switch」时触发。
+description: DevFlow 切换焦点工作项。在多个并行工作项之间切换当前会话焦点，不影响其他活跃工作项的 worktree 和进度。当用户说「切换需求」「切换工作项」「devflow switch」时触发。
 ---
 
 # devflow switch

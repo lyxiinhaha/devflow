@@ -1,6 +1,6 @@
 ---
 name: devflow-init
-description: DevFlow 项目初始化。检测技术栈、配置 CodeGraph、生成 Review Skill。项目首次接入 DevFlow 时使用。用户说「初始化项目」「devflow init」时触发。
+description: DevFlow 工作区初始化。检查并配置 CodeGraph 与 Meegle，自动检测技术栈（Android/iOS/KMP/Vue/React/Spring Boot/Go/Node.js 等任意栈），生成技术栈画像文档，建立 .devflow/ 目录结构，确认安全分级。当用户说「初始化 devflow」「devflow init」「初始化工作流」或在新项目首次使用 DevFlow 时触发。
 ---
 
 # devflow init

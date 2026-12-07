@@ -1,6 +1,6 @@
 ---
 name: devflow-checklist
-description: DevFlow 验收清单。生成真机验收步骤：进入路径、Mock 数据、逐条 AC 检查点、回归验证表。用户说「验收清单」「devflow checklist」时触发。
+description: DevFlow 生成真机验收清单。基于当前工作项的需求文档和技术方案，生成结构化的真机测试清单，包含进入路径、前提条件、Mock 数据、逐条检查点和回归验证表。当用户说「验收清单」「测试清单」「QA checklist」「devflow checklist」或需要为本次改动生成测试用例时触发。
 ---
 
 # devflow checklist
