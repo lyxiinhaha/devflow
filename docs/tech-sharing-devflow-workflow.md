@@ -222,7 +222,7 @@ CodeGraph 是推荐配置，DevFlow 有完整的降级路径（grep/find）。�
 
 **Q：多平台（Android + iOS + KMP）支持吗？**
 
-完整支持。`devflow design` 会按技术栈生成对应的平台专项设计文档（`design_android.md` / `design_ios.md` / `design_kmp.md`），`devflow plan` 和 `devflow code` 也针对各平台有专项逻辑。
+完整支持。`devflow design` 会按技术栈在唯一设计文档 `spec/design.md` 第 5 章下生成对应的平台专项子节（Android / iOS / KMP，不再另建文件），`devflow plan` 和 `devflow code` 也针对各平台有专项逻辑。
 
 **Q：已有项目能迁移进来吗？**
 

@@ -14,7 +14,7 @@
     },
     "requiredSections": {
       "spec/requirement.md": ["背景与目标","用户故事","功能需求","验收标准","待确认问题"],
-      "spec/design.md":      ["方案概述","涉及模块","CodeGraph爆炸半径评估","风险与约束","回滚方案"],
+      "spec/design.md":      ["方案概述","涉及模块","CodeGraph 爆炸半径评估","风险与约束","回滚方案"],
       "tasks.md":            ["执行清单","Bug经验编码禁令"]
     }
   },

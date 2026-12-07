@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — 2026-11-10
+
+### `devflow design` 单一设计文档 + 方案设计 Checklist
+
+- **合并双文档**：删除 `spec/tech-design-doc.md` 的生成步骤，内部设计依据与对外评审材料合并为唯一 `spec/design.md`；平台专项从独立文件（`design_ios/android/kmp.md`）改为第 5 章子节。消除同源内容口径漂移，并修正 `designing` 状态守卫只允许写 `spec/design.md` 的既有冲突。
+- **合并后模板 17 章**（含 2.5 工程映射）：保留爆炸半径、Bug 经验约束、回滚等内部信息，以及真实接口签名、三分支时序图、文件清单、多语言 Key、埋点、异常处理、验收清单等评审信息；三份 `design.tpl.md` 骨架统一。
+- **新增独立规则文件** `plugins/devflow/references/design-checklist.md`：6 条 ub-mode 第一阶段设计子集（数据形状 / 非法状态 / 边界校验+纯函数 / 幂等 / 共享状态 / 第一性原理），含判定细则、三态输出格式与判定纪律。`design` 新增 Step 8 自检，结果写入第 17 章，✗ 未闭环不得冻结。
+- **配置修正**：两份 `devflow.json` 的 `requiredSections` 章节名由 `CodeGraph爆炸半径评估` 统一为带空格的 `CodeGraph 爆炸半径评估`，与文档及 `review` 命令一致。
+- **引用同步**：`checklist.md`、`docs/使用说明.md`、`docs/tech-sharing-devflow-workflow.md`、`commands/README.md` 移除旧双文档与平台独立文件的描述。
+
 ## v3.8.0 — 2026-08-25
 
 ### 知识蒸馏：从经验卡到项目规则
